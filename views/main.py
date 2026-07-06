@@ -133,8 +133,8 @@ def detail(restaurant_id):
         user_lat = session.get('user_lat')
         user_lng = session.get('user_lng')
         if user_lat and user_lng and restaurant.get('lat') and restaurant.get('lng'):
-            from utils.geo import haversine_distance
-            distance = haversine_distance(user_lat, user_lng, restaurant.get('lat'), restaurant.get('lng'))
+            from utils.geo import calculate_distance
+            distance = calculate_distance(user_lat, user_lng, restaurant.get('lat'), restaurant.get('lng'))
             restaurant['distance_km'] = round(distance, 2)
         
         # Evaluar con el motor lógico

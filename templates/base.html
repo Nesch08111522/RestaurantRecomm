@@ -20,25 +20,12 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
-    
-    <style>
-        :root {
-            --primary: {{ PRIMARY_COLOR }};
-            --primary-dark: {{ PRIMARY_COLOR }}cc;
-            --primary-light: {{ PRIMARY_COLOR }}33;
-            --secondary: {{ SECONDARY_COLOR }};
-            --secondary-dark: {{ SECONDARY_COLOR }}cc;
-            --font-main: 'Inter', sans-serif;
-            --font-heading: 'Poppins', sans-serif;
-            --shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
-            --radius: 12px;
-            --transition: all 0.3s ease;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/extracted.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/polish.css') }}">
     
     {% block extra_head %}{% endblock %}
 </head>
-<body>
+<body data-currency="{{ MONEDA }}">
     {% include 'partials/header.html' %}
     
     <main class="main-content">
@@ -52,10 +39,15 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
     <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/bootstrap.js') }}"></script>
     <script src="{{ url_for('static', filename='js/app.js') }}"></script>
     <script src="{{ url_for('static', filename='js/map.js') }}"></script>
     <script src="{{ url_for('static', filename='js/search.js') }}"></script>
     <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/extracted.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/admin-analytics.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/owner-menu.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/actions.js') }}"></script>
     
     {% block scripts %}{% endblock %}
 </body>

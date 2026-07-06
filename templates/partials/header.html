@@ -48,7 +48,7 @@
 
     <!-- Menú de usuario -->
     <div class="header-right">
-      <button class="icon-btn notifications-btn" id="notificationsBtn" title="Notificaciones" onclick="toggleNotifications()">
+      <button class="icon-btn notifications-btn" id="notificationsBtn" title="Notificaciones" data-action="toggle-notifications">
         <i class="fas fa-bell"></i>
         <span class="badge" id="notificationBadge">0</span>
       </button>
@@ -64,7 +64,7 @@
             <!-- Opciones generales -->
             <a href="{{ url_for('auth.profile') }}"><i class="fas fa-user"></i> Mi perfil</a>
             <a href="{{ url_for('auth.favorites') }}"><i class="fas fa-heart"></i> Favoritos</a>
-            <a href="#" id="recommendationBtn" onclick="openRecommendationModal()"><i class="fas fa-robot"></i> Recomendación IA</a>
+            <a href="#" id="recommendationBtn" data-action="open-recommendation"><i class="fas fa-robot"></i> Recomendación IA</a>
             
             <!-- Panel Admin -->
             {% if session.user.role == 'admin' %}
@@ -72,7 +72,7 @@
               <div class="dropdown-submenu">
                 <div class="dropdown-submenu-title">
                   <i class="fas fa-tachometer-alt"></i> Administración
-                  <i class="fas fa-chevron-right" style="margin-left: auto; font-size: 12px;"></i>
+                  <i class="fas fa-chevron-right u-style-015"></i>
                 </div>
                 <div class="dropdown-submenu-items">
                   <a href="{{ url_for('admin.dashboard') }}"><i class="fas fa-chart-pie"></i> Dashboard</a>
@@ -107,14 +107,14 @@
 </header>
 
 <!-- Panel de notificaciones -->
-<div class="notification-panel" id="notificationPanel" style="display: none;">
+<div class="notification-panel u-style-014" id="notificationPanel">
   <div class="notification-header">
     <h3>Notificaciones</h3>
     <div class="actions">
-      <button onclick="markAllNotificationsRead()" title="Marcar todas como leídas">
+      <button data-action="mark-all-notifications-read" title="Marcar todas como leídas">
         <i class="fas fa-check-double"></i>
       </button>
-      <button class="close-notifications" onclick="toggleNotifications()">
+      <button class="close-notifications" data-action="toggle-notifications">
         <i class="fas fa-times"></i>
       </button>
     </div>
@@ -126,77 +126,3 @@
     </div>
   </div>
 </div>
-
-<style>
-  /* Submenú en el dropdown */
-  .dropdown-submenu {
-    position: relative;
-  }
-  
-  .dropdown-submenu-title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 20px;
-    color: var(--dark);
-    transition: var(--transition);
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 500;
-  }
-  
-  .dropdown-submenu-title:hover {
-    background: var(--light-gray);
-  }
-  
-  .dropdown-submenu-items {
-    display: none;
-    background: var(--white);
-    border-radius: var(--radius-sm);
-    padding: 4px 0;
-    margin: 4px 0;
-  }
-  
-  .dropdown-submenu-items a {
-    padding-left: 36px !important;
-    font-size: 13px !important;
-    color: var(--gray) !important;
-  }
-  
-  .dropdown-submenu-items a i {
-    font-size: 14px;
-  }
-  
-  .dropdown-submenu-items a:hover {
-    background: var(--light-gray) !important;
-    color: var(--dark) !important;
-  }
-  
-  .dropdown-submenu:hover .dropdown-submenu-items {
-    display: block;
-  }
-  
-  .dropdown-submenu:hover .dropdown-submenu-title {
-    background: var(--light-gray);
-  }
-  
-  .dropdown-submenu:hover .fa-chevron-right {
-    transform: rotate(90deg);
-  }
-  
-  .fa-chevron-right {
-    transition: transform 0.3s ease;
-  }
-  
-  /* Responsive */
-  @media (max-width: 768px) {
-    .dropdown-submenu-items {
-      position: static;
-      box-shadow: none;
-    }
-    
-    .dropdown-submenu-items a {
-      padding-left: 48px !important;
-    }
-  }
-</style>

@@ -20,7 +20,7 @@
             </div>
         {% endif %}
         
-        <button class="fav-btn" onclick="toggleFavorite({{ r.id }}, event)" title="Agregar a favoritos">
+        <button class="fav-btn" data-action="toggle-favorite" data-id="{{ r.id }}" title="Agregar a favoritos">
             <i class="far fa-heart"></i>
         </button>
     </div>

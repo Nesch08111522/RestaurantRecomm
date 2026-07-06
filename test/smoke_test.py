@@ -27,7 +27,9 @@ class SmokeTest(unittest.TestCase):
         response = self.client.post('/api/search', json={'district': 'Huanchaco'})
         self.assertEqual(response.status_code, 200)
         data = response.get_json()
-        self.assertIsInstance(data, list)
+        self.assertIsInstance(data, dict)
+        self.assertIn('results', data)
+        self.assertIsInstance(data['results'], list)
 
     def test_functional_filter(self):
         """Verificar filtros funcionales"""

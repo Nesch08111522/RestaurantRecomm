@@ -47,7 +47,7 @@
         </div>
 
         <!-- Carga infinita -->
-        <div class="load-more-container" id="loadMoreContainer" style="display: none;">
+        <div class="load-more-container u-style-014" id="loadMoreContainer">
             <button class="load-more-btn" id="loadMoreBtn">Ver más restaurantes</button>
         </div>
     </div>
@@ -55,9 +55,8 @@
     <!-- Columna derecha: Mapa -->
     <div class="map-column">
         <div id="main-map" class="map-container"></div>
-        <button class="location-btn" id="locationBtn">
+        <button class="location-btn" id="locationBtn" aria-label="Usar mi ubicación" title="Usar mi ubicación">
             <i class="fas fa-crosshairs"></i>
-            Usar mi ubicación
         </button>
 
         <!-- Mini panel de control del mapa -->
@@ -133,7 +132,7 @@
 </div>
 
 <!-- Panel de notificaciones -->
-<div class="notification-panel" id="notificationPanel" style="display: none;">
+<div class="notification-panel u-style-014" id="notificationPanel">
     <div class="notification-header">
         <h3>Notificaciones</h3>
         <button class="close-notifications">&times;</button>
@@ -142,33 +141,17 @@
         <div class="notification-empty">No hay notificaciones</div>
     </div>
 </div>
-{% endblock %}
-
-{% block scripts %}
-<script>
-    // ✅ Datos iniciales para el mapa y la búsqueda - Corregido
-    // Usar JSON.parse para asegurar que los datos se conviertan correctamente
-    const INITIAL_COORDS = {{ CENTER_COORDS | tojson | safe }};
-    const RESTAURANTS_DATA = {{ restaurants | tojson | safe }};
-    const CATEGORIES_DATA = {{ categories | tojson | safe }};
-    const USER_PROFILE = {{ user_profile | tojson | safe }};
-    
-    // ✅ Agregar MONEDA a las variables globales
-    const MONEDA = '{{ MONEDA }}';
-    
-    // Configuración de la aplicación
-    const APP_CONFIG = {
-        city: '{{ CIUDAD }}',
-        currency: '{{ MONEDA }}',
-        primaryColor: '{{ PRIMARY_COLOR }}',
-        secondaryColor: '{{ SECONDARY_COLOR }}',
-        maxRadius: {{ RADIO_MAXIMO_KM }}
-    };
-    
-    // ✅ Para depuración - verificar que los datos se cargaron correctamente
-    console.log('✅ INITIAL_COORDS:', INITIAL_COORDS);
-    console.log('✅ RESTAURANTS_DATA:', RESTAURANTS_DATA.length, 'restaurantes');
-    console.log('✅ CATEGORIES_DATA:', CATEGORIES_DATA.length, 'categorías');
-    console.log('✅ MONEDA:', MONEDA);
-</script>
+<div
+    id="appBootstrap"
+    data-coords="{{ CENTER_COORDS | tojson | forceescape }}"
+    data-restaurants="{{ restaurants | tojson | forceescape }}"
+    data-categories="{{ categories | tojson | forceescape }}"
+    data-user-profile="{{ user_profile | tojson | forceescape }}"
+    data-currency="{{ MONEDA }}"
+    data-city="{{ CIUDAD }}"
+    data-primary-color="{{ PRIMARY_COLOR }}"
+    data-secondary-color="{{ SECONDARY_COLOR }}"
+    data-max-radius="{{ RADIO_MAXIMO_KM }}"
+    hidden
+></div>
 {% endblock %}

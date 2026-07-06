@@ -235,8 +235,9 @@
         "dietary_restrictions": [],
         "owner_id": 1,
         "owner_name": "Administrador",
-        "verified": false,
-        "moderation_notes": ""
+        "verified": true,
+        "moderation_notes": "Aceptar",
+        "moderated_at": "2026-07-01T14:25:55.842519"
     },
     {
         "id": 8,

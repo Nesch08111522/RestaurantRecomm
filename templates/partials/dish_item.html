@@ -30,10 +30,10 @@
         {% endif %}
     </div>
     <div class="dish-actions">
-        <button class="action-btn edit-btn" onclick="editDish({{ dish.id }})" title="Editar">
+        <button class="action-btn edit-btn" data-action="edit-dish" data-id="{{ dish.id }}" title="Editar">
             <i class="fas fa-edit"></i>
         </button>
-        <button class="action-btn delete-btn" onclick="deleteDish({{ dish.id }})" title="Eliminar">
+        <button class="action-btn delete-btn" data-action="delete-dish" data-id="{{ dish.id }}" title="Eliminar">
             <i class="fas fa-trash"></i>
         </button>
     </div>

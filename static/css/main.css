@@ -33,11 +33,40 @@ body {
   color: var(--dark);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 a {
   text-decoration: none;
   color: inherit;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+}
+
+h2 {
+  font-size: clamp(1.35rem, 1.05rem + 1.2vw, 2rem);
+}
+
+h3 {
+  font-size: clamp(1rem, 0.95rem + 0.35vw, 1.25rem);
+}
+
+p,
+label,
+input,
+select,
+textarea,
+button {
+  font-size: clamp(0.875rem, 0.84rem + 0.18vw, 1rem);
 }
 
 /* ============================================
@@ -1685,6 +1714,51 @@ a {
    RESPONSIVE EXTRA
    ============================================ */
 @media (max-width: 768px) {
+  .main-header {
+    padding: 12px 16px;
+  }
+
+  .header-container,
+  .header-right,
+  .form-row,
+  .admin-header,
+  .page-header,
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .search-bar {
+    order: 3;
+    min-width: 100%;
+  }
+
+  .main-layout,
+  .charts-container,
+  .charts-grid,
+  .stats-grid,
+  .admin-content,
+  .owner-content,
+  .menu-sections {
+    grid-template-columns: 1fr !important;
+  }
+
+  .map-column {
+    min-height: 360px;
+  }
+
+  .table-container,
+  .restaurants-table,
+  .users-table {
+    overflow-x: auto;
+  }
+
+  .modal-content,
+  .modal-large {
+    width: min(94vw, 720px);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
   .detail-container {
     padding: 16px;
   }

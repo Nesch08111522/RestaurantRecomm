@@ -48,19 +48,30 @@
     {% if preferencias.acepta_mascotas %}<span><i class="fa-solid fa-paw"></i> Pet friendly</span>{% endif %}
 </nav>
 
-{% if usa_coincidencias_cercanas %}
-<div class="aviso-coincidencias">
-    <i class="fa-solid fa-circle-info"></i>
-    <span><strong>Resultados cercanos:</strong> revisa en cada tarjeta qué criterio no se pudo cumplir.</span>
-</div>
-{% endif %}
-
 <div class="distribucion-resultados">
     <section class="panel-resultados">
+        {% if usa_coincidencias_cercanas %}
+        <div class="aviso-coincidencias" role="note" aria-labelledby="titulo-aviso-coincidencias">
+            <span class="icono-aviso-coincidencias" aria-hidden="true">
+                <i class="fa-solid fa-circle-info"></i>
+            </span>
+            <div>
+                <strong id="titulo-aviso-coincidencias">Resultados cercanos</strong>
+                <p>No encontramos una coincidencia al 100 %. Revisa en cada tarjeta qué criterio no se pudo cumplir.</p>
+            </div>
+        </div>
+        {% endif %}
+
         <div class="cabecera-listado">
             <div>
                 <h2>{{ restaurantes|length }} restaurantes</h2>
-                <small>Ordenados por valoración y participación</small>
+                <small id="resumen-paginacion" aria-live="polite">
+                    {% if restaurantes|length > 6 %}
+                    Mostrando 1–6 de {{ restaurantes|length }} · ordenados por valoración y participación
+                    {% else %}
+                    Ordenados por valoración y participación
+                    {% endif %}
+                </small>
             </div>
             <div class="controles-vista" aria-label="Tipo de vista">
                 <button class="boton-vista activo" data-vista="rejilla" aria-label="Ver como rejilla"><i class="fa-solid fa-table-cells-large"></i></button>
@@ -80,6 +91,23 @@
             </div>
             {% endfor %}
         </div>
+
+        {% if restaurantes|length > 6 %}
+        <nav
+            class="paginacion"
+            id="paginacion-restaurantes"
+            data-elementos-por-pagina="6"
+            aria-label="Paginación de restaurantes"
+        >
+            <button type="button" class="boton-paginacion" data-accion="anterior" aria-label="Ir a la página anterior">
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <div class="paginas-paginacion" id="paginas-paginacion"></div>
+            <button type="button" class="boton-paginacion" data-accion="siguiente" aria-label="Ir a la página siguiente">
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+        </nav>
+        {% endif %}
     </section>
 
     <aside class="panel-mapa">

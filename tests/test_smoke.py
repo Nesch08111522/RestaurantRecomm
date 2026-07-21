@@ -37,6 +37,14 @@ class PruebaHumo(unittest.TestCase):
         self.assertIn("Restaurantes que cumplen".encode(), respuesta.data)
         self.assertIn(b"Google Maps", respuesta.data)
 
+    def test_lista_extensa_incluye_paginacion(self):
+        respuesta = self.cliente.post("/recomendaciones", data={})
+
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertGreater(respuesta.data.count(b'class="tarjeta-restaurante"'), 6)
+        self.assertIn(b'id="paginacion-restaurantes"', respuesta.data)
+        self.assertIn(b'data-elementos-por-pagina="6"', respuesta.data)
+
     def test_varios_criterios_se_aplican_en_la_misma_busqueda(self):
         respuesta = self.cliente.post(
             "/recomendaciones",
@@ -75,6 +83,12 @@ class PruebaHumo(unittest.TestCase):
         self.assertEqual(respuesta.data.count(b'class="tarjeta-restaurante"'), 2)
         self.assertIn("Resultados cercanos".encode(), respuesta.data)
         self.assertIn(b"No coincide en:", respuesta.data)
+        self.assertNotIn(b'id="paginacion-restaurantes"', respuesta.data)
+        posicion_panel = respuesta.data.index(b'class="panel-resultados"')
+        posicion_aviso = respuesta.data.index(b'class="aviso-coincidencias"')
+        posicion_mapa = respuesta.data.index(b'class="panel-mapa"')
+        self.assertLess(posicion_panel, posicion_aviso)
+        self.assertLess(posicion_aviso, posicion_mapa)
 
     def test_get_recomendaciones_regresa_al_formulario(self):
         respuesta = self.cliente.get("/recomendaciones")

@@ -1,10 +1,20 @@
 {% extends 'base.html' %}
 {% block titulo %}Página no encontrada | {{ NOMBRE_APLICACION }}{% endblock %}
+
 {% block contenido %}
-<section class="pagina-error">
+<section class="pagina-error pagina-error-404">
+    <div class="error-icon">
+        <i class="fa-solid fa-compass"></i>
+    </div>
     <strong>404</strong>
-    <h1>Página no encontrada</h1>
-    <p>La dirección solicitada no existe.</p>
-    <a href="{{ url_for('principal.mostrar_preferencias') }}" class="boton-primario">Volver al inicio</a>
+    <h1>¡Ups! Página no encontrada</h1>
+    <p>La dirección que buscas no existe o ha sido movida.</p>
+    <p style="font-size: var(--fuente-sm); margin-top: -var(--espaciado-md);">
+        <i class="fa-solid fa-lightbulb"></i> 
+        Sugerencia: Verifica la URL o navega a la página principal.
+    </p>
+    <a href="{{ url_for('principal.mostrar_preferencias') }}" class="boton-primario">
+        <i class="fa-solid fa-arrow-left"></i> Volver al inicio
+    </a>
 </section>
 {% endblock %}

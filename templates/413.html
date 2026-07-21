@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block titulo %}Archivo demasiado grande | {{ NOMBRE_APLICACION }}{% endblock %}
+
+{% block contenido %}
+<section class="pagina-error">
+    <div class="error-icon">
+        <i class="fa-solid fa-file-circle-exclamation"></i>
+    </div>
+    <strong>413</strong>
+    <h1>Archivo demasiado grande</h1>
+    <p>El archivo que intentas subir excede el tamaño máximo permitido.</p>
+    <p style="font-size: var(--fuente-sm); color: var(--color-texto-muted); margin-top: -var(--espaciado-md);">
+        <i class="fa-solid fa-weight-scale"></i> 
+        Tamaño máximo permitido: 16 MB
+    </p>
+    <a href="{{ url_for('principal.mostrar_preferencias') }}" class="boton-primario">
+        <i class="fa-solid fa-arrow-left"></i> Volver al inicio
+    </a>
+</section>
+{% endblock %}

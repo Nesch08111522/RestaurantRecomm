@@ -1,10 +1,20 @@
 {% extends 'base.html' %}
 {% block titulo %}Error interno | {{ NOMBRE_APLICACION }}{% endblock %}
+
 {% block contenido %}
 <section class="pagina-error">
+    <div class="error-icon">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
     <strong>500</strong>
-    <h1>No pudimos completar la operación</h1>
-    <p>Ocurrió un error interno. Inténtalo nuevamente.</p>
-    <a href="{{ url_for('principal.mostrar_preferencias') }}" class="boton-primario">Volver al inicio</a>
+    <h1>Error interno del servidor</h1>
+    <p>Algo salió mal en nuestro sistema. Ya estamos trabajando en ello.</p>
+    <p style="font-size: var(--fuente-sm); margin-top: -var(--espaciado-md); color: var(--color-texto-muted);">
+        <i class="fa-solid fa-clock"></i> 
+        Por favor, intenta nuevamente en unos momentos.
+    </p>
+    <a href="{{ url_for('principal.mostrar_preferencias') }}" class="boton-primario">
+        <i class="fa-solid fa-arrow-left"></i> Volver al inicio
+    </a>
 </section>
 {% endblock %}

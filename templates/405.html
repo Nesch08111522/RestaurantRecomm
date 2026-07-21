@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block titulo %}Método no permitido | {{ NOMBRE_APLICACION }}{% endblock %}
+
+{% block contenido %}
+<section class="pagina-error">
+    <div class="error-icon">
+        <i class="fa-solid fa-circle-exclamation"></i>
+    </div>
+    <strong>405</strong>
+    <h1>Método no permitido</h1>
+    <p>La operación que intentas realizar no está permitida en esta página.</p>
+    <p style="font-size: var(--fuente-sm); color: var(--color-texto-muted); margin-top: -var(--espaciado-md);">
+        <i class="fa-solid fa-info-circle"></i> 
+        Verifica que estás utilizando el método HTTP correcto.
+    </p>
+    <a href="{{ url_for('principal.mostrar_preferencias') }}" class="boton-primario">
+        <i class="fa-solid fa-arrow-left"></i> Volver al inicio
+    </a>
+</section>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Resultados | {{ NOMBRE_APLICACION }}{% endblock %}
+
+{% block contenido %}
+<!-- Resumen calculado en el servidor. -->
+<section class="resumen-resultados">
+    <div>
+        <span class="etiqueta"><i class="fa-solid fa-wand-magic-sparkles"></i> Coincidencias calculadas</span>
+        <h1>
+            {% if usa_coincidencias_cercanas %}
+                Mejores coincidencias disponibles
+            {% else %}
+                Restaurantes que cumplen tus criterios
+            {% endif %}
+        </h1>
+        {% if usa_coincidencias_cercanas %}
+        <p>Encontramos menos de dos coincidencias exactas y completamos la lista con las alternativas de mayor afinidad.</p>
+        {% else %}
+        <p>Se validó el origen, se aplicaron tus filtros y se ordenó cada resultado.</p>
+        {% endif %}
+    </div>
+    <div class="estadisticas cuatro-estadisticas">
+        <div><strong>{{ estadisticas.total }}</strong><span>resultados</span></div>
+        <div><strong>{{ estadisticas.valoracion_promedio }}</strong><span>valoración media</span></div>
+        <div><strong>S/. {{ estadisticas.precio_promedio|int }}</strong><span>precio referencial</span></div>
+        <div><strong>{{ '{:,}'.format(estadisticas.total_resenas) }}</strong><span>reseñas acumuladas</span></div>
+    </div>
+</section>
+
+<!-- Los filtros activos permiten explicar qué entrada recibió el algoritmo. -->
+<nav class="filtros-activos" aria-label="Filtros aplicados">
+    <a href="{{ url_for('principal.mostrar_preferencias') }}"><i class="fa-solid fa-arrow-left"></i> Cambiar criterios</a>
+    {% if preferencias.distrito %}<span><i class="fa-solid fa-location-dot"></i> {{ preferencias.distrito }}</span>{% endif %}
+    {% if preferencias.ambiente %}<span><i class="fa-solid fa-couch"></i> {{ preferencias.ambiente|title }}</span>{% endif %}
+    {% if preferencias.presupuesto_maximo is not none %}<span><i class="fa-solid fa-wallet"></i> Hasta S/. {{ preferencias.presupuesto_maximo|int }}</span>{% endif %}
+    {% if preferencias.metodo_pago %}<span><i class="fa-solid fa-credit-card"></i> {{ preferencias.metodo_pago }}</span>{% endif %}
+    {% if preferencias.servicio %}<span><i class="fa-solid fa-bell-concierge"></i> {{ preferencias.servicio }}</span>{% endif %}
+    {% if preferencias.valoracion_minima is not none %}<span><i class="fa-solid fa-star"></i> Desde {{ preferencias.valoracion_minima }}</span>{% endif %}
+    {% if preferencias.id_categoria is not none %}
+        {% for categoria in categorias if categoria.id == preferencias.id_categoria %}
+        <span><i class="fa-solid fa-utensils"></i> {{ categoria.nombre }}</span>
+        {% endfor %}
+    {% endif %}
+    {% for restriccion in preferencias.restricciones %}<span><i class="fa-solid fa-shield-heart"></i> {{ restriccion|replace('_', ' ')|title }}</span>{% endfor %}
+    {% if preferencias.abierto_ahora %}<span><i class="fa-solid fa-clock"></i> Abierto ahora</span>{% endif %}
+    {% if preferencias.acceso_inclusivo %}<span><i class="fa-solid fa-wheelchair"></i> Acceso inclusivo</span>{% endif %}
+    {% if preferencias.acepta_mascotas %}<span><i class="fa-solid fa-paw"></i> Pet friendly</span>{% endif %}
+</nav>
+
+{% if usa_coincidencias_cercanas %}
+<div class="aviso-coincidencias">
+    <i class="fa-solid fa-circle-info"></i>
+    <span><strong>Resultados cercanos:</strong> revisa en cada tarjeta qué criterio no se pudo cumplir.</span>
+</div>
+{% endif %}
+
+<div class="distribucion-resultados">
+    <section class="panel-resultados">
+        <div class="cabecera-listado">
+            <div>
+                <h2>{{ restaurantes|length }} restaurantes</h2>
+                <small>Ordenados por valoración y participación</small>
+            </div>
+            <div class="controles-vista" aria-label="Tipo de vista">
+                <button class="boton-vista activo" data-vista="rejilla" aria-label="Ver como rejilla"><i class="fa-solid fa-table-cells-large"></i></button>
+                <button class="boton-vista" data-vista="lista" aria-label="Ver como lista"><i class="fa-solid fa-list"></i></button>
+            </div>
+        </div>
+
+        <div class="rejilla-resultados" id="rejilla-resultados">
+            {% for restaurante in restaurantes %}
+                {% include 'partials/restaurant_card.html' %}
+            {% else %}
+            <div class="estado-vacio">
+                <i class="fa-solid fa-filter-circle-xmark"></i>
+                <h3>No encontramos coincidencias</h3>
+                <p>Prueba con una valoración menor o sin elegir categoría.</p>
+                <a class="boton-primario" href="{{ url_for('principal.mostrar_preferencias') }}">Cambiar preferencias</a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <aside class="panel-mapa">
+        <div class="titulo-mapa"><i class="fa-solid fa-map-location-dot"></i> Ubicación de resultados</div>
+        <div id="mapa-principal" class="mapa" aria-label="Mapa de restaurantes"></div>
+        <div class="controles-mapa">
+            <button id="acercar-mapa" aria-label="Acercar mapa"><i class="fa-solid fa-plus"></i></button>
+            <button id="alejar-mapa" aria-label="Alejar mapa"><i class="fa-solid fa-minus"></i></button>
+            <button id="usar-ubicacion" aria-label="Usar mi ubicación"><i class="fa-solid fa-crosshairs"></i></button>
+        </div>
+    </aside>
+</div>
+
+<!-- Puente seguro entre los datos de Jinja y el JavaScript externo. -->
+<div
+    id="datos-aplicacion"
+    data-coordenadas="{{ COORDENADAS_CENTRO|tojson|forceescape }}"
+    data-restaurantes="{{ restaurantes_mapa|tojson|forceescape }}"
+    hidden
+></div>
+{% endblock %}

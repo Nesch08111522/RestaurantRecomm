@@ -1,0 +1,65 @@
+<article
+    class="tarjeta-restaurante"
+    data-identificador="{{ restaurante.id }}"
+    onmouseenter="resaltarMarcador({{ restaurante.id }})"
+    onmouseleave="restablecerMarcador({{ restaurante.id }})"
+>
+    <div class="imagen-tarjeta">
+        {% if restaurante.foto %}
+        <img src="{{ restaurante.foto }}" alt="Fotografía de {{ restaurante.nombre }}" loading="lazy">
+        {% else %}
+        <div class="imagen-vacia"><i class="fa-solid fa-utensils"></i></div>
+        {% endif %}
+        <span class="distintivo-google"><i class="fa-brands fa-google"></i> Maps</span>
+        {% if restaurante.coincidencia_exacta is false %}
+        <span class="distintivo-aproximado">{{ restaurante.porcentaje_compatibilidad }}% compatible</span>
+        {% endif %}
+    </div>
+
+    <div class="contenido-tarjeta">
+        <div class="cabecera-tarjeta">
+            <div>
+                <h3>{{ restaurante.nombre }}</h3>
+                <span>{{ restaurante.cantidad_resenas }} reseñas</span>
+            </div>
+            <strong class="valoracion">
+                <i class="fa-solid fa-star"></i>
+                {{ restaurante.valoracion if restaurante.valoracion is not none else 'Sin nota' }}
+            </strong>
+        </div>
+
+        <p class="direccion"><i class="fa-solid fa-location-dot"></i> {{ restaurante.direccion }}</p>
+
+        <div class="etiquetas-categoria">
+            {% for categoria in restaurante.categorias_google[:3] %}
+            <span>{{ categoria }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="datos-operativos">
+            <span><i class="fa-solid fa-coins"></i> S/. {{ restaurante.precio_promedio_referencial }}</span>
+            <span><i class="fa-regular fa-clock"></i> {{ restaurante.hora_apertura_referencial }}–{{ restaurante.hora_cierre_referencial }}</span>
+        </div>
+
+        <div class="etiquetas-categoria">
+            {% for servicio in restaurante.servicios[:3] %}<span>{{ servicio }}</span>{% endfor %}
+            {% if restaurante.acceso_inclusivo %}<span>Accesible</span>{% endif %}
+            {% if restaurante.acepta_mascotas %}<span>Pet friendly</span>{% endif %}
+        </div>
+
+        <div class="justificacion">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>{{ restaurante.justificaciones|join(' ') }}</span>
+        </div>
+
+        {% if restaurante.criterios_no_cumplidos %}
+        <div class="criterios-pendientes">
+            <strong>No coincide en:</strong> {{ restaurante.criterios_no_cumplidos|join(', ') }}.
+        </div>
+        {% endif %}
+
+        <a class="enlace-mapas" href="{{ restaurante.url_google_maps }}" target="_blank" rel="noopener noreferrer">
+            Ver ficha en Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+    </div>
+</article>

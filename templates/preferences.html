@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Buscar restaurantes | {{ NOMBRE_APLICACION }}{% endblock %}
+
+{% block contenido %}
+<section class="pagina-preferencias">
+    <form class="formulario-preferencias" action="{{ url_for('principal.mostrar_recomendaciones') }}" method="post">
+        <!-- 1. Criterios que describen la experiencia buscada. -->
+        <section class="seccion-formulario">
+            <div class="titulo-seccion">
+                <span>1</span>
+                <div>
+                    <h1>Preferencias principales</h1>
+                    <p>Define el tipo de experiencia que buscas.</p>
+                </div>
+            </div>
+
+            <div class="rejilla-formulario tres-columnas">
+                <div class="campo">
+                    <label for="id_categoria"><i class="fa-solid fa-bowl-food"></i> Tipo de comida</label>
+                    <select id="id_categoria" name="id_categoria">
+                        <option value="">Cualquier tipo</option>
+                        {% for categoria in categorias %}
+                        <option value="{{ categoria.id }}">{{ categoria.nombre }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="distrito"><i class="fa-solid fa-location-dot"></i> Distrito</label>
+                    <select id="distrito" name="distrito">
+                        <option value="">Cualquier distrito</option>
+                        {% for distrito in DISTRITOS %}
+                        <option value="{{ distrito }}">{{ 'Víctor Larco' if distrito == 'Victor Larco' else distrito }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="ambiente"><i class="fa-solid fa-couch"></i> Ambiente</label>
+                    <select id="ambiente" name="ambiente">
+                        <option value="">Cualquier ambiente</option>
+                        <option value="familiar">Familiar</option>
+                        <option value="terraza">Terraza</option>
+                        <option value="turístico">Turístico</option>
+                        <option value="premium">Premium</option>
+                        <option value="wifi">Trabajo o reunión</option>
+                        <option value="vista al mar">Vista al mar</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Condiciones operativas y económicas. -->
+        <section class="seccion-formulario">
+            <div class="titulo-seccion">
+                <span>2</span>
+                <div>
+                    <h2>Presupuesto, pago y servicio</h2>
+                    <p>Filtra por condiciones prácticas antes de elegir.</p>
+                </div>
+            </div>
+
+            <div class="rejilla-formulario tres-columnas">
+                <div class="campo">
+                    <label for="presupuesto_maximo"><i class="fa-solid fa-wallet"></i> Presupuesto máximo</label>
+                    <div class="entrada-moneda">
+                        <span>S/.</span>
+                        <input id="presupuesto_maximo" name="presupuesto_maximo" type="number" min="0" step="5" placeholder="50">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="metodo_pago"><i class="fa-solid fa-credit-card"></i> Método de pago</label>
+                    <select id="metodo_pago" name="metodo_pago">
+                        <option value="">Cualquier método</option>
+                        <option value="Efectivo">Efectivo</option>
+                        <option value="Visa">Visa</option>
+                        <option value="Mastercard">Mastercard</option>
+                        <option value="Yape">Yape</option>
+                        <option value="Plin">Plin</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="servicio"><i class="fa-solid fa-bell-concierge"></i> Servicio requerido</label>
+                    <select id="servicio" name="servicio">
+                        <option value="">Cualquier servicio</option>
+                        <option value="Delivery">Delivery</option>
+                        <option value="Reservas">Reservas</option>
+                        <option value="Estacionamiento">Estacionamiento</option>
+                        <option value="Wi-Fi">Wi-Fi</option>
+                        <option value="Terraza">Terraza</option>
+                        <option value="Atención en salón">Atención en salón</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="valoracion_minima"><i class="fa-solid fa-star"></i> Valoración mínima</label>
+                    <select id="valoracion_minima" name="valoracion_minima">
+                        <option value="">Cualquier valoración</option>
+                        <option value="3.5">3.5 o más</option>
+                        <option value="4">4.0 o más</option>
+                        <option value="4.5">4.5 o más</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Estas opciones se transforman en reglas lógicas obligatorias. -->
+        <section class="seccion-formulario">
+            <div class="titulo-seccion">
+                <span>3</span>
+                <div>
+                    <h2>Restricciones alimentarias</h2>
+                    <p>Solo se muestran locales que declaran expresamente la condición.</p>
+                </div>
+            </div>
+
+            {% set restricciones = [
+                ('vegano', 'leaf', 'Vegano'),
+                ('vegetariano', 'seedling', 'Vegetariano'),
+                ('celiaco', 'wheat-awn-circle-exclamation', 'Celíaco'),
+                ('sin_gluten', 'bread-slice', 'Sin gluten'),
+                ('sin_lactosa', 'glass-water', 'Sin lactosa'),
+                ('sin_frutos_secos', 'ban', 'Sin frutos secos'),
+                ('bajo_sodio', 'heart-pulse', 'Bajo en sodio')
+            ] %}
+            <div class="rejilla-opciones">
+                {% for valor, icono, etiqueta in restricciones %}
+                <label class="tarjeta-opcion">
+                    <input type="checkbox" name="restricciones" value="{{ valor }}">
+                    <span class="icono-opcion"><i class="fa-solid fa-{{ icono }}"></i></span>
+                    <strong>{{ etiqueta }}</strong>
+                    <i class="fa-solid fa-circle-check marca-opcion"></i>
+                </label>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- 4. Filtros booleanos: solo se aplican cuando el interruptor está activo. -->
+        <section class="seccion-formulario">
+            <div class="titulo-seccion">
+                <span>4</span>
+                <div>
+                    <h2>Necesidades adicionales</h2>
+                    <p>Selecciona solo lo que sea indispensable.</p>
+                </div>
+            </div>
+
+            <div class="rejilla-interruptores">
+                <label class="opcion-interruptor">
+                    <input type="checkbox" name="abierto_ahora" value="1">
+                    <span class="interruptor"><span></span></span>
+                    <span><strong>Abierto ahora</strong><small>Según el horario referencial</small></span>
+                </label>
+                <label class="opcion-interruptor">
+                    <input type="checkbox" name="acceso_inclusivo" value="1">
+                    <span class="interruptor"><span></span></span>
+                    <span><strong>Acceso inclusivo</strong><small>Ingreso accesible verificado</small></span>
+                </label>
+                <label class="opcion-interruptor">
+                    <input type="checkbox" name="acepta_mascotas" value="1">
+                    <span class="interruptor"><span></span></span>
+                    <span><strong>Pet friendly</strong><small>Acepta mascotas</small></span>
+                </label>
+            </div>
+        </section>
+
+        <div class="acciones-formulario">
+            <p><i class="fa-solid fa-lock"></i> No necesitas registrarte. Tus criterios solo se usan para esta búsqueda.</p>
+            <button type="submit" class="boton-primario">
+                <i class="fa-solid fa-magnifying-glass"></i> Buscar restaurantes compatibles
+            </button>
+        </div>
+    </form>
+</section>
+{% endblock %}

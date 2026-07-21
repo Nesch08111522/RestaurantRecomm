@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "nombre": "Peruana y criolla"
+  },
+  {
+    "id": 2,
+    "nombre": "Pescados y mariscos"
+  },
+  {
+    "id": 3,
+    "nombre": "Pollería"
+  },
+  {
+    "id": 4,
+    "nombre": "Italiana y pizzería"
+  },
+  {
+    "id": 5,
+    "nombre": "Chifa y comida china"
+  },
+  {
+    "id": 6,
+    "nombre": "Café y desayunos"
+  },
+  {
+    "id": 7,
+    "nombre": "Asiática y sushi"
+  },
+  {
+    "id": 8,
+    "nombre": "Comida rápida"
+  },
+  {
+    "id": 9,
+    "nombre": "Parrillas"
+  },
+  {
+    "id": 10,
+    "nombre": "Saludable"
+  },
+  {
+    "id": 11,
+    "nombre": "Restobar"
+  },
+  {
+    "id": 12,
+    "nombre": "Variada"
+  }
+]

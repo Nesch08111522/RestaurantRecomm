@@ -1,0 +1,1 @@
+"""Reglas lógicas del recomendador."""

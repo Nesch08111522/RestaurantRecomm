@@ -1,0 +1,13 @@
+# Entornos locales: se recrean con requirements.txt y no se versionan.
+.venv/
+venv/
+
+# Archivos generados por Python y herramientas de prueba.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Configuración privada del equipo de cada integrante.
+.env
+.DS_Store
